@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
   <head>
@@ -5,18 +6,281 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#123d67">
     <meta name="description" content="Pole Position: Bizarre, una aventura gráfica y un juego de carreras hechos con p5.js.">
+
     <title>Pole Position: Bizarre</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+
+      :root {
+        --azul: #123d67;
+        --azul-oscuro: #0b2035;
+        --rojo: #e63936;
+        --amarillo: #f5c542;
+        --crema: #f3eee1;
+        --gris: #d7d7d7;
+      }
+
+      body {
+        background: var(--crema);
+        color: var(--azul-oscuro);
+        font-family: 'Oswald', sans-serif;
+      }
+
+      h1, h2, h3, .navbar-brand {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      /* BARRA DE NAVEGACIÓN */
+      .site-nav {
+        background: var(--azul-oscuro);
+        border-bottom: 4px solid var(--rojo);
+      }
+
+      .navbar-brand {
+        color: white !important;
+        letter-spacing: 1px;
+      }
+
+      .nav-link {
+        color: white !important;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+
+      .nav-link:hover {
+        color: var(--amarillo) !important;
+      }
+
+      .navbar-toggler {
+        border-color: white;
+      }
+
+      .navbar-toggler-icon {
+        filter: invert(1);
+      }
+
+      /* INICIO */
+      .hero {
+        background: var(--azul);
+        color: white;
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 8px solid var(--amarillo);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 12px;
+        background: repeating-linear-gradient(
+          90deg,
+          white 0px,
+          white 40px,
+          var(--azul-oscuro) 40px,
+          var(--azul-oscuro) 80px
+        );
+      }
+
+      .hero h1 {
+        font-size: clamp(3.5rem, 8vw, 6.5rem);
+        line-height: 0.95;
+        text-shadow: 5px 5px 0 var(--rojo);
+        margin-bottom: 25px;
+      }
+
+      .eyebrow {
+        font-family: 'Press Start 2P', monospace;
+        font-size: 10px;
+        color: var(--amarillo);
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+
+      .hero-copy {
+        font-size: 1.25rem;
+        max-width: 500px;
+        color: #e7e7e7;
+      }
+
+      .hero-image {
+        width: 100%;
+        border: 6px solid white;
+        box-shadow: 10px 10px 0 var(--rojo);
+        transform: rotate(2deg);
+      }
+
+      /* BOTONES */
+      .btn-blue {
+        background: var(--rojo);
+        color: white;
+        border: 3px solid var(--azul-oscuro);
+        border-radius: 0;
+        padding: 12px 25px;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1px;
+        box-shadow: 4px 4px 0 var(--azul-oscuro);
+        transition: 0.2s;
+      }
+
+      .btn-blue:hover {
+        background: var(--amarillo);
+        color: var(--azul-oscuro);
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 var(--azul-oscuro);
+      }
+
+      /* SECCIONES */
+      .section {
+        padding: 85px 0;
+      }
+
+      .section h2 {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        margin-bottom: 25px;
+      }
+
+      .section p:not(.eyebrow) {
+        font-size: 1.15rem;
+        line-height: 1.7;
+      }
+
+      .section-blue {
+        background: var(--azul-oscuro);
+        color: white;
+        border-top: 6px solid var(--rojo);
+        border-bottom: 6px solid var(--amarillo);
+      }
+
+      .section-blue h2 {
+        color: var(--amarillo);
+      }
+
+      .section-image {
+        width: 100%;
+        border: 6px solid var(--azul);
+        box-shadow: 8px 8px 0 var(--rojo);
+      }
+
+      /* PROCESO */
+      .process-text {
+        max-width: 900px;
+      }
+
+      .process-text p {
+        margin-bottom: 20px;
+      }
+
+      /* TARJETAS DE JUEGOS */
+      .game-card {
+        background: white;
+        border: 4px solid var(--azul-oscuro);
+        box-shadow: 8px 8px 0 var(--azul);
+        transition: 0.2s;
+        overflow: hidden;
+      }
+
+      .game-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 10px 12px 0 var(--rojo);
+      }
+
+      .game-card img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-bottom: 4px solid var(--azul-oscuro);
+      }
+
+      .game-content {
+        padding: 25px;
+      }
+
+      .game-content h3 {
+        font-size: 1.8rem;
+        color: var(--azul);
+      }
+
+      .controls {
+        background: var(--gris);
+        display: inline-block;
+        padding: 7px 12px;
+        font-size: 0.9rem !important;
+        font-weight: 600;
+      }
+
+      /* EQUIPO */
+      #equipo {
+        text-align: center;
+      }
+
+      #equipo h2 {
+        text-shadow: 3px 3px 0 var(--rojo);
+      }
+
+      /* PIE DE PÁGINA */
+      .footer {
+        background: var(--azul-oscuro);
+        color: white;
+        text-align: center;
+        padding: 25px 0;
+        border-top: 5px solid var(--rojo);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      /* DETALLE DECORATIVO */
+      .race-label {
+        display: inline-block;
+        background: var(--amarillo);
+        color: var(--azul-oscuro);
+        padding: 7px 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        transform: skew(-8deg);
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding: 65px 0;
+        }
+
+        .hero-image {
+          margin-top: 20px;
+        }
+
+        .section {
+          padding: 60px 0;
+        }
+
+        .eyebrow {
+          font-size: 8px;
+        }
+      }
+    </style>
   </head>
+
   <body>
     <nav class="navbar navbar-expand-lg site-nav sticky-top" aria-label="Navegación principal">
       <div class="container">
         <a class="navbar-brand" href="#inicio">Pole Position: Bizarre</a>
+
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Abrir menú">
           <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="site-menu">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link" href="#proyecto">Proyecto</a></li>
@@ -34,10 +298,12 @@
           <div class="row align-items-center g-4">
             <div class="col-lg-7">
               <p class="eyebrow">TRABAJO FINAL · COMISIÓN 4</p>
+              <div class="race-label">PLAYER 1 · START</div>
               <h1>Pole Position:<br>Bizarre</h1>
               <p class="hero-copy">Una aventura gráfica y un juego de carreras unidos por una historia de decisiones, bizarreadas y velocidad.</p>
               <a class="btn btn-blue" href="#jugar">Jugar</a>
             </div>
+
             <div class="col-lg-5">
               <img class="hero-image" src="hero-poster.jpg" alt="Imagen del proyecto Pole Position: Bizarre">
             </div>
@@ -47,12 +313,14 @@
 
       <section class="section" id="proyecto">
         <div class="container">
-          <p class="eyebrow">EL PROYECTO</p>
+          <p class="eyebrow">01 · EL PROYECTO</p>
+
           <div class="row align-items-center g-4">
             <div class="col-lg-6">
               <h2>Una carrera que empieza en una estación de servicio.</h2>
               <p>El protagonista toma decisiones para llegar a Miami y participar de una carrera. La aventura gráfica permite recorrer distintos caminos y finales; el arcade convierte la carrera en un desafío de reflejos.</p>
             </div>
+
             <div class="col-lg-6">
               <img class="section-image" src="station.jpg" alt="Estación de servicio donde comienza la historia">
             </div>
@@ -62,40 +330,47 @@
 
       <section class="section section-blue" id="proceso">
         <div class="container">
-          <p class="eyebrow">PROCESO DE PRODUCCIÓN</p>
-          <h2>proceso</h2>
-          <p class="section-intro"<p>Para nuestro trabajo de programacion nos tocó el juego Pole Position. Un juego de carreras de 1982. 
-Teniamos que crear una aventura interactiva con una historia nueva y original pero que al mismo tiempo traiga la estetica y jugabilidad del original. </p>
-<p>Pensamos en una localidad donde podria pasar nuestro Pole Position y se nos ocurrió en Miami Beach. Al pensar en esta ciudad varios personajes se nos vinieron a la mente: Mauricio Macri, Ricardo Fort y Mirtha Legrand. Tres figuras argentinas muy reconocidas. </p>
-<p>Queriamos traer una historia graciosa, atrapante y podes conectarla con el mismo juego. Despues de pensar como podría ser la historia creamos varias opciones a lo largo de la aventura donde cada personaje aparezca y nos ofrezca algo que nos puedan distraer de la carrera principal. Dejando 3 posibles finales segun nuestras decisiones.</p>
-          
+          <p class="eyebrow">02 · PROCESO DE PRODUCCIÓN</p>
+          <div class="process-text">
+            <h2>De un clásico arcade a una historia bizarra.</h2>
+
+            <p>Para nuestro trabajo de programación nos tocó el juego Pole Position, un videojuego de carreras de 1982. Teníamos que crear una aventura interactiva con una historia nueva y original, pero que al mismo tiempo conservara la estética y jugabilidad del original.</p>
+
+            <p>Pensamos en una localidad donde podría pasar nuestro Pole Position y se nos ocurrió Miami Beach. Al pensar en esta ciudad, varios personajes se nos vinieron a la mente: Mauricio Macri, Ricardo Fort y Mirtha Legrand. Tres figuras argentinas muy reconocidas.</p>
+
+            <p>Queríamos crear una historia graciosa, atrapante y conectarla con el mismo juego. Después de pensar cómo podría ser la historia, creamos varias opciones a lo largo de la aventura, donde cada personaje aparece y nos ofrece algo que puede distraernos de la carrera principal. Así dejamos tres posibles finales según nuestras decisiones.</p>
+          </div>
         </div>
       </section>
 
       <section class="section" id="jugar">
         <div class="container">
-          <p class="eyebrow">JUGAR</p>
+          <p class="eyebrow">03 · SELECCIÓN DE JUEGO</p>
           <h2>Elegí una experiencia.</h2>
+
           <div class="row g-4 mt-1">
             <div class="col-lg-6">
               <article class="game-card h-100">
                 <img src="adventure.jpg" alt="Imagen de la aventura gráfica">
+
                 <div class="game-content">
                   <h3>Aventura gráfica</h3>
                   <p>Recorré la historia, tomá decisiones y descubrí sus distintos finales.</p>
-                  <p class="controls">Control: mouse</p>
-                 <a class="btn btn-blue" href="tpfinalparte1/index.html" target="_blank"> Jugar aventura</a>
+                  <p class="controls">CONTROL: MOUSE</p>
+                  <a class="btn btn-blue" href="tpfinalparte1/index.html" target="_blank">Jugar aventura</a>
                 </div>
               </article>
             </div>
+
             <div class="col-lg-6">
               <article class="game-card h-100">
                 <img src="hero-poster.jpg" alt="Imagen del juego de carreras">
+
                 <div class="game-content">
                   <h3>Juego de carreras</h3>
                   <p>Esquivá el tránsito y aguantá en pista durante 30 segundos.</p>
-                  <p class="controls">Controles: ← → mover · ↑ nitro</p>
-                  <a class="btn btn-blue" href="tpfinalparte22/index.html" target="_blank"> Jugar arcade</a>
+                  <p class="controls">CONTROLES: ← → MOVER · ↑ NITRO</p>
+                  <a class="btn btn-blue" href="../tpfinalparte22/index.html" data-game-path="tpfinalparte2/index.html">Jugar arcade</a>
                 </div>
               </article>
             </div>
@@ -105,7 +380,7 @@ Teniamos que crear una aventura interactiva con una historia nueva y original pe
 
       <section class="section section-blue" id="equipo">
         <div class="container">
-          <p class="eyebrow">EQUIPO</p>
+          <p class="eyebrow">04 · EQUIPO</p>
           <h2>Abril Torres y Delfina Sánchez</h2>
           <p>Proyecto realizado para el trabajo final de la Comisión 4.</p>
           <p>Docente: Leo Garay.</p>
@@ -116,7 +391,9 @@ Teniamos que crear una aventura interactiva con una historia nueva y original pe
     <footer class="footer">
       <div class="container">Pole Position: Bizarre · Comisión 4</div>
     </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
       if (location.hostname === "editor.p5js.org") {
         document.querySelectorAll("[data-game-path]").forEach((link) => {
